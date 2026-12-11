@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+out/
+*.tar.gz
+
+artifacts/
