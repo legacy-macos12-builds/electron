@@ -1,0 +1,13 @@
+diff --git a/DEPS b/DEPS
+index b1f99e77cb..4a2640fbd2 100644
+--- a/DEPS
++++ b/DEPS
+@@ -156,7 +156,7 @@ hooks = [
+     'action': [
+       'python3',
+       '-c',
+-      'import os, subprocess; os.chdir(os.path.join("src", "electron")); subprocess.check_call(["node", ".yarn/releases/yarn-4.18.0.cjs", "install", "--immutable"]);',
++      'import os, subprocess; os.chdir(os.path.join("src", "electron")); subprocess.check_call(["node", ".yarn/releases/yarn-4.18.0.cjs", "install", "--immutable", "--mode=skip-build"]);',
+     ],
+   },
+   {

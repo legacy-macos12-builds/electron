@@ -1,0 +1,52 @@
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -51,7 +51,7 @@
+   import("build/rules.gni")
+ 
+   assert(
+-      mac_deployment_target == "13.0",
++      (mac_deployment_target == "12.0" || mac_deployment_target == "13.0"),
+       "Chromium has updated the mac_deployment_target, please update this assert and flag this as a breaking change (docs/breaking-changes.md)")
+ 
+   # shell/browser/feature_list_mac.mm enables this unexported content feature
+@@ -712,6 +712,7 @@
+       "AVFoundation.framework",
+       "Carbon.framework",
+       "LocalAuthentication.framework",
++      "Metal.framework",
+       "QuartzCore.framework",
+       "Quartz.framework",
+       "Security.framework",
+--- a/shell/app/electron_library_main.mm
++++ b/shell/app/electron_library_main.mm
+@@ -3,6 +3,8 @@
+ // found in the LICENSE file.
+ 
+ #include <string_view>
++#import <Metal/Metal.h>
++
+ #include <utility>
+ 
+ #include "shell/app/electron_library_main.h"
+@@ -74,6 +76,21 @@
+   base::CommandLine::Init(argc, argv);
+   electron::ElectronCommandLine::Init(argc, argv);
+ 
++  auto* command_line = base::CommandLine::ForCurrentProcess();
++  if (!command_line->HasSwitch("type") &&
++      !command_line->HasSwitch("use-angle") &&
++      !command_line->HasSwitch("use-gl") &&
++      !command_line->HasSwitch("disable-gpu")) {
++    @autoreleasepool {
++      id<MTLDevice> device = MTLCreateSystemDefaultDevice();
++      if (!device) {
++        // Non-Metal Macs can retain GPU compositing through ANGLE/CGL.
++        // This switch also selects Ganesh rather than Metal-only Graphite.
++        command_line->AppendSwitchASCII("use-angle", "gl");
++      }
++    }
++  }
++
+   electron::ElectronMainDelegate delegate;
+ 
+   // Ensure that Bundle Id is set before ContentMain.
