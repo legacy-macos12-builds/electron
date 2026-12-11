@@ -1,6 +1,6 @@
 # Legacy Electron for macOS 12
 
-This repository preserves the shared compatibility sources and build history from [legacy-brave-electron-opengl](https://github.com/amstel8/legacy-brave-electron-opengl). Releases in this repository are for Electron. Other projects: [Brave](https://github.com/chromium-macos12-builds/legacy-brave), [Electron](https://github.com/chromium-macos12-builds/legacy-electron), [Node](https://github.com/chromium-macos12-builds/legacy-node).
+This repository preserves the shared compatibility sources and build history from [legacy-brave-electron-opengl](https://github.com/amstel8/legacy-brave-electron-opengl). Releases in this repository are for Electron. Other projects: [Brave](https://github.com/legacy-macos12-builds/brave), [Electron](https://github.com/legacy-macos12-builds/electron), [Node](https://github.com/legacy-macos12-builds/node).
 
 ## Original build documentation
 
